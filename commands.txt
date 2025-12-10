@@ -1,0 +1,14 @@
+# Commands summary (replace placeholders before use)
+
+# Create archive:
+tar -czf flashloan_agent_export_$(date +%F).tar.gz conversation.json read.md metadata.json attachments
+sha256sum flashloan_agent_export_$(date +%F).tar.gz > flashloan_agent_export.sha256
+
+# Transfer to VPS:
+scp flashloan_agent_export_$(date +%F).tar.gz user@YOUR_INSTANCE_IP:/home/user/uploads/
+
+# Local run (example):
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt || true
+python orchestrator.py
